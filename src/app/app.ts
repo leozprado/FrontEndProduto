@@ -1,13 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CurrencyMaskDirective } from './format';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CurrencyPipe, DatePipe, FormsModule, CurrencyMaskDirective],
+  imports: [RouterOutlet, RouterLink, CurrencyPipe, DatePipe, FormsModule, CurrencyMaskDirective],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

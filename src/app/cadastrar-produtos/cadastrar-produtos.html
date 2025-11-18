@@ -1,0 +1,82 @@
+<div class="card m-3 shadow">
+  <div class="card-body">
+    <h5>Cadastro de Produtos</h5>
+    <p>Formulário para inclusão de produtos</p>
+    <form #formCadastro="ngForm" (ngSubmit)="cadastrarProduto()">
+      <div class="mb-2">
+        <label>Nome do Produto:</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Digite o nome aqui"
+          [(ngModel)]="novoProduto.nome"
+          name="nome"
+          required
+          #nome="ngModel"
+        />
+        @if (nome.invalid && nome.touched) {
+        <div class="text-danger">Nome é obrigatório</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <label>Preço do Produto:</label>
+        <div class="input-group">
+          <span class="input-group-text">R$</span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="0,00"
+            [(ngModel)]="novoProduto.preco"
+            name="preco"
+            appCurrencyMask
+            required
+            #preco="ngModel"
+          />
+        </div>
+        @if (preco.invalid && preco.touched) {
+        <div class="text-danger">Preço é obrigatório</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <label>Quantidade do Produto:</label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Digite a quantidade aqui"
+          [(ngModel)]="novoProduto.quantidade"
+          name="quantidade"
+          min="0"
+          required
+          #quantidade="ngModel"
+        />
+        @if (quantidade.invalid && quantidade.touched) {
+        <div class="text-danger">Quantidade é obrigatória</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <label>Descrição do Produto:</label>
+        <textarea
+          class="form-control"
+          placeholder="Digite a descrição do produto"
+          [(ngModel)]="novoProduto.descricao"
+          name="descricao"
+          required
+          #descricao="ngModel"
+        ></textarea>
+        @if (descricao.invalid && descricao.touched) {
+        <div class="text-danger">Descrição é obrigatória</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <button type="submit" class="btn btn-success shadow" [disabled]="formCadastro.invalid">
+          Realizar cadastro
+        </button>
+        <a routerLink="/" class="btn btn-secondary shadow ms-2">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
