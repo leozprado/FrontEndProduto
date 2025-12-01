@@ -36,7 +36,6 @@ export class CadastrarProdutos {
       .subscribe((data: any) => {
         this.mensagem.set(data.mensagem); //capturando a mensagem de sucesso da API
         this.formulario.reset(); //resetando o formulário
-        
       });
   }
 }

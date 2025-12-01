@@ -7,20 +7,19 @@ import { EditarProdutos } from './editar-produtos/editar-produtos';
 export const routes: Routes = [
   {
     path: 'cadastrar-produtos', //rota para o componente de cadastro de produtos
-    component: CadastrarProdutos //componente a ser carregado
+    component: CadastrarProdutos, //componente a ser carregado
   },
   {
     path: 'consultar-produtos', //rota para o componente de consulta de produtos
-    component: consultarProdutos //componente a ser carregado
+    component: consultarProdutos, //componente a ser carregado
   },
   {
     path: 'editar-produtos/:id', //rota para o componente de edição de produtos
-    component: EditarProdutos //componente a ser carregado
+    component: EditarProdutos, //componente a ser carregado
   },
   {
     path: '', //rota padrão da aplicação
     redirectTo: 'cadastrar-produtos', //redireciona para a rota de cadastro de produtos
-    pathMatch: 'full' //corresponde exatamente à rota vazia
-
-  }
+    pathMatch: 'full', //corresponde exatamente à rota vazia
+  },
 ];
