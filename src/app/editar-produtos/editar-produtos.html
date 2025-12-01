@@ -1,0 +1,57 @@
+<div class="card m-3 shadow">
+  <div class="card-body">
+    <h5>Cadastro de Produtos</h5>
+    <p>Formulário para edição de produtos</p>
+
+    <div *ngIf="mensagem()" class="alert alert-success">
+      <strong>{{ mensagem() }}</strong>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="AtualizarProduto()">
+      <div class="mb-2">
+        <label>Nome do Produto:</label>
+        <input
+          formControlName="nome"
+          type="text"
+          class="form-control"
+          placeholder="Digite o nome aqui"
+        />
+      </div>
+
+      <div class="mb-2">
+        <label>Preço do Produto:</label>
+        <input
+          formControlName="preco"
+          type="text"
+          class="form-control"
+          placeholder="Digite o preço aqui"
+        />
+      </div>
+
+      <div class="mb-2">
+        <label>Quantidade do Produto:</label>
+        <input
+          formControlName="quantidade"
+          type="number"
+          class="form-control"
+          placeholder="Digite a quantidade aqui"
+        />
+      </div>
+
+      <div class="mb-2">
+        <label>Descrição do Produto:</label>
+        <textarea
+          formControlName="descricao"
+          class="form-control"
+          placeholder="Digite a descrição do produto"
+        ></textarea>
+      </div>
+
+      <div class="mb-2">
+        <button [disabled]="formulario.invalid" type="submit" class="btn btn-primary shadow">
+          Salvar alterações
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

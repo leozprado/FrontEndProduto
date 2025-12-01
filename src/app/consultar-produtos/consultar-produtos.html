@@ -1,0 +1,54 @@
+<div class="card m-3 shadow">
+  <div class="card-body">
+    <h5>Consulta de Produtos</h5>
+    <p>Listagem de produtos cadastrados</p>
+
+    <div *ngIf="mensagem()" class="alert alert-primary d-flex align-items-center" role="alert">
+      <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+      <div>
+        {{ mensagem() }}
+      </div>
+    </div>
+
+    <table *ngIf="produtos().length > 0" class="table table-sm mt-3">
+      <thead>
+        <tr>
+          <th>Nome do produto</th>
+          <th>Preço</th>
+          <th>Quantidade</th>
+          <th>Total</th>
+          <th>Descrição</th>
+          <th>Data de cadastro</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of produtos()">
+          <td>{{ p.nome | uppercase }}</td>
+          <td>{{ p.preco | currency : 'BRL' }}</td>
+          <td>{{ p.quantidade }}</td>
+          <td>{{ p.preco * p.quantidade | currency : 'BRL' }}</td>
+          <td>{{ p.descricao }}</td>
+          <td>{{ p.dataCadastro | date : 'dd/MM/yy HH:mm' }}</td>
+
+          <td>
+            <button
+              [routerLink]="['/editar-produtos', p.id]"
+              class="btn btn-sm btn-primary shadow me-2"
+            >
+              Editar
+            </button>
+            <button (click)="excluirProduto(p.id)" class="btn btn-sm btn-danger shadow me-2">
+              Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="7">Total de produtos: {{ produtos().length }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
